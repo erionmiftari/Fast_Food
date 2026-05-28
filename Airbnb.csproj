@@ -1,12 +1,19 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
+    <OutputType>Library</OutputType>
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
     <Compile Remove="Airbnb.Tests\**\*.cs" />
+    <Compile Remove="Airbnb.Api\**\*.cs" />
+    <Compile Remove="UI\**\*.cs" />
     <None Include="Airbnb.Tests\**\*" />
+    <None Include="Airbnb.Api\**\*" />
   </ItemGroup>
 </Project>

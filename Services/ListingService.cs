@@ -1,7 +1,4 @@
-using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
 using Airbnb.Data;
 using Airbnb.Models;
 
@@ -35,6 +32,7 @@ namespace Airbnb.Services
 
         public List<Listing> List(
             string? titleContains = null,
+            string? cityContains = null,
             double? minPrice = null,
             double? maxPrice = null,
             ListingSortOption sort = ListingSortOption.IdAsc)
@@ -48,10 +46,20 @@ namespace Airbnb.Services
                 items = items.Where(x => (x.Title ?? "").Contains(titleContains, StringComparison.OrdinalIgnoreCase));
             }
 
+            if (!string.IsNullOrWhiteSpace(cityContains))
+            {
+                items = items.Where(x => (x.City ?? "").Contains(cityContains, StringComparison.OrdinalIgnoreCase));
+            }
+
             if (minPrice.HasValue)
+            {
                 items = items.Where(x => x.Price >= minPrice.Value);
+            }
+
             if (maxPrice.HasValue)
+            {
                 items = items.Where(x => x.Price <= maxPrice.Value);
+            }
 
             items = sort switch
             {
@@ -64,19 +72,16 @@ namespace Airbnb.Services
             return items.ToList();
         }
 
-        public ListingStatistics GetStatistics(string? titleContains = null, double? minPrice = null, double? maxPrice = null)
+        public ListingStatistics GetStatistics(
+            string? titleContains = null,
+            string? cityContains = null,
+            double? minPrice = null,
+            double? maxPrice = null)
         {
-            var items = List(titleContains, minPrice, maxPrice);
+            var items = List(titleContains, cityContains, minPrice, maxPrice);
             if (items.Count == 0)
             {
-                return new ListingStatistics
-                {
-                    Count = 0,
-                    TotalPrice = 0,
-                    AveragePrice = 0,
-                    MinPrice = 0,
-                    MaxPrice = 0
-                };
+                return new ListingStatistics();
             }
 
             return new ListingStatistics
@@ -91,23 +96,37 @@ namespace Airbnb.Services
 
         public Listing? GetById(int id) => _repo.GetById(id);
 
-        public Listing Add(string title, double price, int ownerId)
+        public Listing Add(
+            string title,
+            double price,
+            int ownerId,
+            string? city = null,
+            string? description = null)
         {
             ListingValidation.ValidateTitle(title);
             ListingValidation.ValidatePrice(price);
             ListingValidation.ValidateOwnerId(ownerId);
+            ListingValidation.ValidateCity(city);
+            ListingValidation.ValidateDescription(description);
 
             title = title!.Trim();
+            city = (city ?? "").Trim();
+            description = (description ?? "").Trim();
 
             var all = _repo.GetAll();
-            int nextId = all.Count == 0 ? 1 : all.Max(x => x.Id) + 1;
+            var nextId = all.Count == 0 ? 1 : all.Max(x => x.Id) + 1;
+            var now = DateTime.UtcNow;
 
             var item = new Listing
             {
                 Id = nextId,
                 Title = title,
                 Price = price,
-                OwnerId = ownerId
+                OwnerId = ownerId,
+                City = city,
+                Description = description,
+                CreatedAtUtc = now,
+                UpdatedAtUtc = now
             };
 
             _repo.Add(item);
@@ -119,17 +138,18 @@ namespace Airbnb.Services
         {
             added = null;
             message = "";
+
             try
             {
                 if (!double.TryParse(priceRaw, NumberStyles.Float, CultureInfo.InvariantCulture, out var price))
                 {
-                    message = "Ju lutem shkruani numër valid për çmimin.";
+                    message = "Please enter a valid price.";
                     return false;
                 }
 
                 if (!int.TryParse(ownerIdRaw, NumberStyles.Integer, CultureInfo.InvariantCulture, out var ownerId))
                 {
-                    message = "Ju lutem shkruani numër valid për OwnerId.";
+                    message = "Please enter a valid OwnerId.";
                     return false;
                 }
 
@@ -143,52 +163,82 @@ namespace Airbnb.Services
             }
         }
 
-        public bool Update(int id, string title, double price, int ownerId)
+        public bool Update(
+            int id,
+            string title,
+            double price,
+            int ownerId,
+            string? city = null,
+            string? description = null)
         {
             ListingValidation.ValidateTitle(title);
             ListingValidation.ValidatePrice(price);
             ListingValidation.ValidateOwnerId(ownerId);
+            ListingValidation.ValidateCity(city);
+            ListingValidation.ValidateDescription(description);
 
             title = title!.Trim();
+            city = (city ?? "").Trim();
+            description = (description ?? "").Trim();
+
+            var existing = _repo.GetById(id);
+            if (existing == null)
+            {
+                return false;
+            }
 
             var ok = _repo.Update(new Listing
             {
                 Id = id,
                 Title = title,
                 Price = price,
-                OwnerId = ownerId
+                OwnerId = ownerId,
+                City = city,
+                Description = description,
+                CreatedAtUtc = existing.CreatedAtUtc,
+                UpdatedAtUtc = DateTime.UtcNow,
+                Images = existing.Images
             });
 
-            if (ok) _repo.Save();
+            if (ok)
+            {
+                _repo.Save();
+            }
+
             return ok;
         }
 
         public bool Delete(int id)
         {
             var ok = _repo.Delete(id);
-            if (ok) _repo.Save();
+            if (ok)
+            {
+                _repo.Save();
+            }
+
             return ok;
         }
 
         public bool TryUpdate(int id, string title, string priceRaw, string ownerIdRaw, out string message)
         {
             message = "";
+
             try
             {
                 if (!double.TryParse(priceRaw, NumberStyles.Float, CultureInfo.InvariantCulture, out var price))
                 {
-                    message = "Ju lutem shkruani numër valid për çmimin.";
+                    message = "Please enter a valid price.";
                     return false;
                 }
 
                 if (!int.TryParse(ownerIdRaw, NumberStyles.Integer, CultureInfo.InvariantCulture, out var ownerId))
                 {
-                    message = "Ju lutem shkruani numër valid për OwnerId.";
+                    message = "Please enter a valid OwnerId.";
                     return false;
                 }
 
-                bool ok = Update(id, title, price, ownerId);
-                message = ok ? "U përditësua me sukses." : "Itemi nuk u gjet.";
+                var ok = Update(id, title, price, ownerId);
+                message = ok ? "Listing updated successfully." : "Listing was not found.";
                 return ok;
             }
             catch (Exception ex)

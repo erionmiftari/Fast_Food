@@ -38,7 +38,7 @@ public class ListingServiceTests
         var service = new ListingService(repo);
 
         var existing = service.List(titleContains: "Laptop");
-        var nonExisting = service.List(titleContains: "Nuk-Ekziston");
+        var nonExisting = service.List(titleContains: "Missing");
 
         Assert.Single(existing);
         Assert.Equal("Laptop", existing[0].Title);
@@ -81,6 +81,57 @@ public class ListingServiceTests
     }
 }
 
+public class UserServiceTests
+{
+    [Fact]
+    public void Register_NewUser_AssignsNextId()
+    {
+        var repo = new InMemoryUserRepository();
+        var service = new UserService(repo);
+
+        var user = service.Register("erion", "1234");
+
+        Assert.Equal(1, user.Id);
+        Assert.Equal("erion", user.Username);
+        Assert.NotEqual("1234", user.Password);
+    }
+
+    [Fact]
+    public void Register_DuplicateUsername_ThrowsInvalidOperationException()
+    {
+        var repo = new InMemoryUserRepository();
+        repo.Add(new User { Id = 1, Username = "erion", Password = "1234" });
+
+        var service = new UserService(repo);
+
+        Assert.Throws<InvalidOperationException>(() => service.Register("Erion", "abcd"));
+    }
+
+    [Fact]
+    public void Login_WithCorrectCredentials_ReturnsUser()
+    {
+        var repo = new InMemoryUserRepository();
+        repo.Add(new User { Id = 1, Username = "erion", Password = "1234" });
+
+        var service = new UserService(repo);
+        var user = service.Login("erion", "1234");
+
+        Assert.NotNull(user);
+        Assert.Equal(1, user!.Id);
+    }
+
+    [Fact]
+    public void Login_WithWrongPassword_ReturnsNull()
+    {
+        var repo = new InMemoryUserRepository();
+        repo.Add(new User { Id = 1, Username = "erion", Password = "1234" });
+
+        var service = new UserService(repo);
+
+        Assert.Null(service.Login("erion", "wrong"));
+    }
+}
+
 internal class InMemoryListingRepository : IRepository<Listing>
 {
     private readonly List<Listing> _items = new();
@@ -90,7 +141,22 @@ internal class InMemoryListingRepository : IRepository<Listing>
         Id = x.Id,
         Title = x.Title,
         Price = x.Price,
-        OwnerId = x.OwnerId
+        OwnerId = x.OwnerId,
+        City = x.City,
+        Description = x.Description,
+        CreatedAtUtc = x.CreatedAtUtc,
+        UpdatedAtUtc = x.UpdatedAtUtc,
+        Images = x.Images.Select(image => new ListingImage
+        {
+            Id = image.Id,
+            ListingId = image.ListingId,
+            FileName = image.FileName,
+            Url = image.Url,
+            ContentType = image.ContentType,
+            SizeInBytes = image.SizeInBytes,
+            SortOrder = image.SortOrder,
+            CreatedAtUtc = image.CreatedAtUtc
+        }).ToList()
     }).ToList();
 
     public Listing? GetById(int id) => _items.FirstOrDefault(x => x.Id == id);
@@ -100,7 +166,11 @@ internal class InMemoryListingRepository : IRepository<Listing>
     public bool Update(Listing item)
     {
         var idx = _items.FindIndex(x => x.Id == item.Id);
-        if (idx < 0) return false;
+        if (idx < 0)
+        {
+            return false;
+        }
+
         _items[idx] = item;
         return true;
     }
@@ -109,5 +179,43 @@ internal class InMemoryListingRepository : IRepository<Listing>
 
     public void Save()
     {
+    }
+}
+
+internal class InMemoryUserRepository : IUserRepository
+{
+    private readonly List<User> _users = new();
+
+    public List<User> GetAll() => _users.Select(x => new User
+    {
+        Id = x.Id,
+        Username = x.Username,
+        Password = x.Password
+    }).ToList();
+
+    public User? GetByUsername(string username) =>
+        _users.FirstOrDefault(x => string.Equals(x.Username, username, StringComparison.OrdinalIgnoreCase));
+
+    public User Add(User user)
+    {
+        if (user.Id == 0)
+        {
+            user.Id = _users.Count == 0 ? 1 : _users.Max(x => x.Id) + 1;
+        }
+
+        _users.Add(user);
+        return user;
+    }
+
+    public bool Update(User user)
+    {
+        var index = _users.FindIndex(x => x.Id == user.Id);
+        if (index < 0)
+        {
+            return false;
+        }
+
+        _users[index] = user;
+        return true;
     }
 }

@@ -1,38 +1,62 @@
-using System;
-
 namespace Airbnb.Services
 {
-    /// <summary>
-    /// Rregulla të përbashkëta të validimit për listings — një vend për logjikën e biznesit,
-    /// pa duplikim midis Add dhe Update.
-    /// </summary>
     internal static class ListingValidation
     {
         public static void ValidateTitle(string? title)
         {
-            var t = title?.Trim() ?? "";
-            if (string.IsNullOrWhiteSpace(t))
-                throw new ArgumentException("Emri/Title nuk mund të jetë bosh.");
-            if (t.Contains(","))
-                throw new ArgumentException("Title nuk lejohet të ketë presje (,).");
+            var normalizedTitle = title?.Trim() ?? "";
+
+            if (string.IsNullOrWhiteSpace(normalizedTitle))
+            {
+                throw new ArgumentException("Title is required.");
+            }
+
+            if (normalizedTitle.Length > 200)
+            {
+                throw new ArgumentException("Title cannot be longer than 200 characters.");
+            }
         }
 
         public static void ValidatePrice(double price)
         {
             if (price <= 0)
-                throw new ArgumentException("Çmimi duhet të jetë > 0.");
+            {
+                throw new ArgumentException("Price must be greater than zero.");
+            }
         }
 
         public static void ValidateOwnerId(int ownerId)
         {
             if (ownerId <= 0)
-                throw new ArgumentException("OwnerId duhet të jetë numër pozitiv (> 0).");
+            {
+                throw new ArgumentException("OwnerId must be a positive number.");
+            }
+        }
+
+        public static void ValidateCity(string? city)
+        {
+            var normalizedCity = city?.Trim() ?? "";
+            if (normalizedCity.Length > 120)
+            {
+                throw new ArgumentException("City cannot be longer than 120 characters.");
+            }
+        }
+
+        public static void ValidateDescription(string? description)
+        {
+            var normalizedDescription = description?.Trim() ?? "";
+            if (normalizedDescription.Length > 2_000)
+            {
+                throw new ArgumentException("Description cannot be longer than 2000 characters.");
+            }
         }
 
         public static void ValidatePriceFilterRange(double? minPrice, double? maxPrice)
         {
             if (minPrice.HasValue && maxPrice.HasValue && minPrice.Value > maxPrice.Value)
-                throw new ArgumentException("Minimumi i çmimit nuk mund të jetë më i madh se maksimumi.");
+            {
+                throw new ArgumentException("Minimum price cannot be greater than maximum price.");
+            }
         }
     }
 }

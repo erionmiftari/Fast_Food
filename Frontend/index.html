@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airbnb Host Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="login-screen" class="login-screen">
+    <section class="login-showcase">
+      <div class="login-showcase-overlay"></div>
+      <div class="login-copy">
+        <span class="eyebrow">Airbnb Host Workspace</span>
+        <h1>Manage every listing like a polished modern product.</h1>
+        <p>
+          Sign in to a cleaner workspace with protected edits, better media management,
+          and a dashboard that feels closer to a real host platform.
+        </p>
+        <div class="feature-strip">
+          <span>Live inventory</span>
+          <span>Protected updates</span>
+          <span>Media uploads</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-panel-header">
+        <div class="brand-lockup">
+          <span class="brand-mark"></span>
+          <div>
+            <strong>Airbnb</strong>
+            <span>Host dashboard</span>
+          </div>
+        </div>
+        <span class="status-pill">Secure session</span>
+      </div>
+
+      <div class="login-intro">
+        <h2>Welcome back</h2>
+        <p>Continue to your property workspace, upload media, and manage listings without the old friction.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="auth-tab-login" class="auth-tab active" type="button">Sign in</button>
+        <button id="auth-tab-register" class="auth-tab" type="button">Create account</button>
+      </div>
+
+      <form id="login-form" class="auth-form active">
+        <label>
+          Username
+          <input id="login-username" type="text" autocomplete="username" placeholder="Enter your username" required />
+        </label>
+        <label>
+          Password
+          <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+        </label>
+        <button type="submit" class="btn-primary wide">Sign in</button>
+      </form>
+
+      <form id="register-form" class="auth-form">
+        <label>
+          Username
+          <input id="register-username" type="text" autocomplete="username" placeholder="Choose a username" required />
+        </label>
+        <label>
+          Password
+          <input id="register-password" type="password" autocomplete="new-password" placeholder="Create a strong password" required />
+        </label>
+        <button type="submit" class="btn-primary wide">Create account</button>
+      </form>
+
+      <div id="login-error" class="inline-feedback" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="dashboard" class="dashboard hidden">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-lockup sidebar-brand">
+          <span class="brand-mark"></span>
+          <div>
+            <strong>Airbnb</strong>
+            <span>Host control</span>
+          </div>
+        </div>
+
+        <div class="sidebar-user-card">
+          <span class="sidebar-label">Signed in as</span>
+          <strong id="user-badge">host</strong>
+          <span class="sidebar-subtext">You can create, edit and manage your own listings.</span>
+        </div>
+
+        <button id="sidebar-add-listing" type="button" class="sidebar-action-btn">
+          <span class="sidebar-action-icon">+</span>
+          <span>Create listing</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <span class="sidebar-group-label">Workspace</span>
+
+        <button type="button" class="nav-link active" data-nav-key="dashboard" data-page-target="dashboard-page" data-section-target="dashboard-page">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 13.5C4 12.67 4.67 12 5.5 12H10C10.83 12 11.5 12.67 11.5 13.5V18C11.5 18.83 10.83 19.5 10 19.5H5.5C4.67 19.5 4 18.83 4 18V13.5Z" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M12.5 6C12.5 5.17 13.17 4.5 14 4.5H18.5C19.33 4.5 20 5.17 20 6V10.5C20 11.33 19.33 12 18.5 12H14C13.17 12 12.5 11.33 12.5 10.5V6Z" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M4 6C4 5.17 4.67 4.5 5.5 4.5H10C10.83 4.5 11.5 5.17 11.5 6V10.5C11.5 11.33 10.83 12 10 12H5.5C4.67 12 4 11.33 4 10.5V6Z" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M12.5 13.5C12.5 12.67 13.17 12 14 12H18.5C19.33 12 20 12.67 20 13.5V18C20 18.83 19.33 19.5 18.5 19.5H14C13.17 19.5 12.5 18.83 12.5 18V13.5Z" stroke="currentColor" stroke-width="1.7"/>
+            </svg>
+          </span>
+          <span class="nav-copy">
+            <span class="nav-link-title">Dashboard</span>
+            <span class="nav-link-text">Portfolio health, revenue and daily activity.</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-link" data-nav-key="listings" data-page-target="dashboard-page" data-section-target="listings-section">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 19.5V8.5C5 7.67 5.67 7 6.5 7H17.5C18.33 7 19 7.67 19 8.5V19.5" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M3.5 19.5H20.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M8 11H10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M13.5 11H16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M8 14.5H16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M6.5 7L11.1 4.2C11.65 3.87 12.35 3.87 12.9 4.2L17.5 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-copy">
+            <span class="nav-link-title">Listings</span>
+            <span class="nav-link-text">Browse, filter and edit your property inventory.</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-link" data-nav-key="bookings" data-page-target="dashboard-page" data-section-target="bookings-section">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7.5 4.5V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M16.5 4.5V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M4.5 9H19.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <rect x="4.5" y="6.5" width="15" height="13" rx="2.5" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M8 12.5H12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M8 15.5H11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-copy">
+            <span class="nav-link-title">Bookings</span>
+            <span class="nav-link-text">Track upcoming reservations and guest arrivals.</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-link" data-nav-key="analytics" data-page-target="dashboard-page" data-section-target="analytics-section">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 19.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M12 19.5V6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M19 19.5V13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M3.5 19.5H20.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-copy">
+            <span class="nav-link-title">Analytics</span>
+            <span class="nav-link-text">Review revenue, occupancy and top performers.</span>
+          </span>
+        </button>
+
+        <span class="sidebar-group-label">Communication</span>
+
+        <button type="button" class="nav-link" data-nav-key="messages" data-page-target="dashboard-page" data-section-target="messages-section">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 7.5C5 6.67 5.67 6 6.5 6H17.5C18.33 6 19 6.67 19 7.5V15.5C19 16.33 18.33 17 17.5 17H10L6 20V17H6.5C5.67 17 5 16.33 5 15.5V7.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M8 10H16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M8 13H13.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-copy">
+            <span class="nav-link-title">Messages</span>
+            <span class="nav-link-text">Stay on top of guest requests and follow-ups.</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-link" data-nav-key="settings" data-page-target="dashboard-page" data-section-target="settings-section">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 8.5C10.07 8.5 8.5 10.07 8.5 12C8.5 13.93 10.07 15.5 12 15.5C13.93 15.5 15.5 13.93 15.5 12C15.5 10.07 13.93 8.5 12 8.5Z" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M19 12C19 11.47 18.95 10.95 18.86 10.46L20.4 9.28L18.72 6.38L16.84 7.12C16.08 6.5 15.2 6.03 14.23 5.78L13.95 3.8H10.05L9.77 5.78C8.8 6.03 7.92 6.5 7.16 7.12L5.28 6.38L3.6 9.28L5.14 10.46C5.05 10.95 5 11.47 5 12C5 12.53 5.05 13.05 5.14 13.54L3.6 14.72L5.28 17.62L7.16 16.88C7.92 17.5 8.8 17.97 9.77 18.22L10.05 20.2H13.95L14.23 18.22C15.2 17.97 16.08 17.5 16.84 16.88L18.72 17.62L20.4 14.72L18.86 13.54C18.95 13.05 19 12.53 19 12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="nav-copy">
+            <span class="nav-link-title">Settings</span>
+            <span class="nav-link-text">Adjust workspace preferences and interface tools.</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status-card">
+          <div class="sidebar-status-row">
+            <span>Today check-ins</span>
+            <strong id="sidebar-checkins">0</strong>
+          </div>
+          <div class="sidebar-status-row">
+            <span>Unread messages</span>
+            <strong id="sidebar-messages">0</strong>
+          </div>
+        </div>
+        <button id="logout-btn" type="button" class="btn-ghost wide">Logout</button>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="workspace-toolbar panel-card">
+        <div class="workspace-toolbar-main">
+          <div class="workspace-title-block">
+            <span class="eyebrow">Host workspace</span>
+            <h1>Operations overview</h1>
+            <p id="workspace-header-note">Track bookings, pricing and guest activity across your active properties.</p>
+          </div>
+
+          <form id="workspace-search-form" class="workspace-search" role="search">
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M16 16L20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <input id="workspace-search-input" type="search" placeholder="Search listings, city, or guest activity" />
+          </form>
+        </div>
+
+        <div class="workspace-toolbar-actions">
+          <div class="workspace-summary-pill">
+            <span class="summary-dot"></span>
+            <span id="workspace-last-sync">Syncing workspace</span>
+          </div>
+          <div class="workspace-toolbar-side">
+            <div class="quick-actions">
+              <button id="refresh-btn" class="btn-secondary" type="button">Refresh data</button>
+              <button id="dashboard-open-editor" class="btn-ghost" type="button">Quick edit</button>
+              <button id="dashboard-add-listing" class="btn-primary" type="button">Add Listing</button>
+            </div>
+            <div class="topbar-utilities">
+              <button id="notifications-btn" class="icon-button" type="button" aria-label="Notifications">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M6.5 16.5V10.5C6.5 7.46 8.96 5 12 5C15.04 5 17.5 7.46 17.5 10.5V16.5" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M5 16.5H19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  <path d="M9.5 19C10 20.03 10.91 20.5 12 20.5C13.09 20.5 14 20.03 14.5 19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+                <span class="notification-badge" id="notification-count">0</span>
+              </button>
+              <div class="profile-pill">
+                <span id="profile-avatar" class="profile-avatar">H</span>
+                <div class="profile-copy">
+                  <strong id="profile-name">Host</strong>
+                  <span>Superhost mode</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <section id="dashboard-page" class="page active">
+          <section class="stats-grid" aria-label="Portfolio metrics">
+            <article class="stat-card">
+              <span class="stat-label">Total listings</span>
+              <strong id="stat-total">0</strong>
+              <span class="stat-foot">Properties currently in rotation</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Active bookings</span>
+              <strong id="stat-bookings">0</strong>
+              <span class="stat-foot">Upcoming stays in the filtered portfolio</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Monthly revenue</span>
+              <strong id="stat-revenue">$0</strong>
+              <span class="stat-foot">Projected from current rates and occupancy</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Occupancy rate</span>
+              <strong id="stat-occupancy">0%</strong>
+              <span class="stat-foot">Estimated portfolio utilization this month</span>
+            </article>
+          </section>
+
+          <section class="overview-grid">
+            <article id="analytics-section" class="panel-card analytics-panel">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">Analytics</span>
+                  <h2>Revenue performance</h2>
+                </div>
+                <span id="analytics-insight-pill" class="soft-pill">Stable growth</span>
+              </div>
+
+              <div class="analytics-layout">
+                <div class="chart-surface">
+                  <div class="chart-header-row">
+                    <div>
+                      <span class="chart-title">Monthly revenue</span>
+                      <strong id="chart-revenue-total">$0</strong>
+                    </div>
+                    <div class="chart-meta">
+                      <span id="chart-occupancy-copy">0% occupancy</span>
+                      <span id="chart-booking-copy">0 active bookings</span>
+                    </div>
+                  </div>
+                  <div id="revenue-bars" class="revenue-bars"></div>
+                  <div class="analytics-mini-grid">
+                    <article class="mini-metric-card">
+                      <span class="sidebar-label">Booking trend</span>
+                      <strong id="booking-trend-value">0%</strong>
+                      <p id="booking-trend-copy">Compared with the previous month</p>
+                    </article>
+                    <article class="mini-metric-card progress-card">
+                      <span class="sidebar-label">Occupancy progress</span>
+                      <strong id="occupancy-progress-text">0%</strong>
+                      <div class="progress-track">
+                        <span id="occupancy-progress-bar" class="progress-bar-fill"></span>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="property-preview-panel">
+                  <div class="property-preview-header">
+                    <h3>Top properties</h3>
+                    <span id="property-preview-note">Highest earning stays</span>
+                  </div>
+                  <div id="property-preview-list" class="property-preview-list"></div>
+                </div>
+              </div>
+            </article>
+
+            <div class="side-widgets">
+              <article id="activity-section" class="panel-card side-panel">
+                <div class="panel-header compact-header">
+                  <div>
+                    <span class="eyebrow">Recent activity</span>
+                    <h3>What changed today</h3>
+                  </div>
+                  <span id="activity-count-pill" class="soft-pill">0 updates</span>
+                </div>
+                <div id="recent-activity-list" class="activity-feed"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="secondary-grid">
+            <section id="bookings-section" class="panel-card bookings-panel">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">Bookings</span>
+                  <h2>Upcoming reservations</h2>
+                </div>
+                <span id="reservation-summary-pill" class="soft-pill">0 scheduled stays</span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="reservation-table">
+                  <thead>
+                    <tr>
+                      <th>Guest</th>
+                      <th>Property</th>
+                      <th>Check-in</th>
+                      <th>Nights</th>
+                      <th>Status</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reservation-table-body"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <article id="messages-section" class="panel-card side-panel">
+              <div class="panel-header compact-header">
+                <div>
+                  <span class="eyebrow">Messages</span>
+                  <h3>Guest conversations</h3>
+                </div>
+                <span id="message-count-pill" class="soft-pill">0 unread</span>
+              </div>
+              <div id="message-feed" class="message-feed"></div>
+            </article>
+          </section>
+
+          <section id="listings-section" class="panel-card inventory-panel">
+            <div class="panel-header inventory-header">
+              <div>
+                <span class="eyebrow">Listings</span>
+                <h2>Property inventory</h2>
+                <p>Search, compare nightly rates and jump into edits without leaving the dashboard.</p>
+              </div>
+              <span id="listing-count-pill" class="soft-pill">0 listings</span>
+            </div>
+
+            <form id="filter-form" class="filter-toolbar">
+              <label class="toolbar-search">
+                Search title
+                <input type="text" id="filter-title" placeholder="Search by property title" />
+              </label>
+
+              <label>
+                City
+                <input type="text" id="filter-city" placeholder="Search by city" />
+              </label>
+
+              <label>
+                Min price
+                <input type="number" id="filter-min-price" min="0" step="0.01" placeholder="50" />
+              </label>
+
+              <label>
+                Max price
+                <input type="number" id="filter-max-price" min="0" step="0.01" placeholder="450" />
+              </label>
+
+              <label>
+                Sort by
+                <select id="sort-by">
+                  <option value="id">Newest in list</option>
+                  <option value="title">Title</option>
+                  <option value="price">Price</option>
+                </select>
+              </label>
+
+              <label>
+                Order
+                <select id="sort-order">
+                  <option value="asc">Ascending</option>
+                  <option value="desc">Descending</option>
+                </select>
+              </label>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-secondary">Apply filters</button>
+                <button type="button" id="clear-filters" class="btn-ghost">Clear</button>
+              </div>
+            </form>
+
+            <div id="listing-grid-skeleton" class="listing-grid listing-grid-skeleton"></div>
+            <div id="listing-grid" class="listing-grid listing-grid-rows"></div>
+
+            <div id="empty-state" class="empty-state hidden">
+              <h4>No listings match these filters</h4>
+              <p>Try a broader search, change the city filter, or clear everything to restore the full host portfolio.</p>
+            </div>
+          </section>
+
+          <section id="settings-section" class="panel-card settings-panel">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Settings</span>
+                <h2>Workspace preferences</h2>
+              </div>
+              <span class="soft-pill">Local workspace</span>
+            </div>
+
+            <div class="settings-grid">
+              <article class="setting-item">
+                <div>
+                  <h3>Theme mode</h3>
+                  <p>Switch between light and dark surfaces without leaving the dashboard.</p>
+                </div>
+                <button id="theme-toggle" type="button" class="btn-secondary">Switch theme</button>
+              </article>
+
+              <article class="setting-item">
+                <div>
+                  <h3>Media workflow</h3>
+                  <p>Uploads, previews and gallery management stay enabled for property editors.</p>
+                </div>
+                <span class="setting-state ready">Ready</span>
+              </article>
+
+              <article class="setting-item">
+                <div>
+                  <h3>Listing editor</h3>
+                  <p>Jump straight to the update form to refresh pricing, copy or gallery content.</p>
+                </div>
+                <button id="settings-open-editor" type="button" class="btn-ghost">Open editor</button>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section id="add-page" class="page">
+          <section class="split-panel">
+            <div class="page-intro">
+              <span class="eyebrow">Create property</span>
+              <h2>Add a new listing with media from the start</h2>
+              <p>Build a better first impression with city, description and multiple images uploaded right after creation.</p>
+            </div>
+
+            <section class="panel-card">
+              <form id="add-form" class="listing-form">
+                <label>
+                  Listing title
+                  <input type="text" id="add-title" placeholder="Modern city apartment" required />
+                </label>
+
+                <div class="two-up">
+                  <label>
+                    City
+                    <input type="text" id="add-city" placeholder="Prishtina" />
+                  </label>
+
+                  <label>
+                    Price per night
+                    <input type="number" id="add-price" min="0" step="0.01" placeholder="125" required />
+                  </label>
+                </div>
+
+                <label>
+                  Description
+                  <textarea id="add-description" rows="5" placeholder="Add a short description that helps the listing feel complete."></textarea>
+                </label>
+
+                <section class="upload-panel">
+                  <div class="upload-panel-header">
+                    <div>
+                      <h3>Listing images</h3>
+                      <p>Drag images here or browse manually. JPG, PNG and WEBP supported.</p>
+                    </div>
+                    <span id="add-upload-summary" class="soft-pill">0 files selected</span>
+                  </div>
+
+                  <label id="add-dropzone" class="dropzone" for="add-images">
+                    <input id="add-images" type="file" accept="image/png,image/jpeg,image/webp" multiple />
+                    <strong>Drop images here</strong>
+                    <span>or click to browse from your computer</span>
+                  </label>
+
+                  <div id="add-preview-list" class="preview-grid"></div>
+                </section>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary" data-loading-label="Creating listing...">Create listing</button>
+                </div>
+              </form>
+            </section>
+          </section>
+        </section>
+
+        <section id="update-page" class="page">
+          <section class="split-panel">
+            <div class="page-intro">
+              <span class="eyebrow">Edit property</span>
+              <h2>Refine the listing details and manage its gallery</h2>
+              <p>Select a listing from the dashboard, then update text, price, city and images from one place.</p>
+            </div>
+
+            <section class="panel-card">
+              <form id="update-form" class="listing-form">
+                <div class="two-up">
+                  <label>
+                    Listing ID
+                    <input type="number" id="update-id" min="1" step="1" placeholder="Load from dashboard" required />
+                  </label>
+
+                  <label>
+                    Price per night
+                    <input type="number" id="update-price" min="0" step="0.01" placeholder="125" required />
+                  </label>
+                </div>
+
+                <label>
+                  Listing title
+                  <input type="text" id="update-title" placeholder="Modern city apartment" required />
+                </label>
+
+                <label>
+                  City
+                  <input type="text" id="update-city" placeholder="Prishtina" />
+                </label>
+
+                <label>
+                  Description
+                  <textarea id="update-description" rows="5" placeholder="Update the listing description."></textarea>
+                </label>
+
+                <section class="upload-panel">
+                  <div class="upload-panel-header">
+                    <div>
+                      <h3>Current gallery</h3>
+                      <p>Remove existing images or upload more without leaving the edit form.</p>
+                    </div>
+                    <span id="update-upload-summary" class="soft-pill">0 new files selected</span>
+                  </div>
+
+                  <div id="update-existing-images" class="preview-grid existing-grid"></div>
+
+                  <label id="update-dropzone" class="dropzone" for="update-images">
+                    <input id="update-images" type="file" accept="image/png,image/jpeg,image/webp" multiple />
+                    <strong>Add more images</strong>
+                    <span>Drag and drop or click to browse</span>
+                  </label>
+
+                  <div id="update-preview-list" class="preview-grid"></div>
+                </section>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary" data-loading-label="Saving changes...">Save changes</button>
+                </div>
+              </form>
+            </section>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="listing-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <section class="modal-panel">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close details">&times;</button>
+
+      <div class="modal-layout">
+        <div class="modal-gallery">
+          <div class="modal-stage-wrap">
+            <button id="modal-prev-btn" type="button" class="gallery-arrow" aria-label="Previous image">&lsaquo;</button>
+            <img id="modal-image-stage" class="modal-stage-image" alt="Listing preview" />
+            <button id="modal-next-btn" type="button" class="gallery-arrow" aria-label="Next image">&rsaquo;</button>
+          </div>
+          <div id="modal-thumbnails" class="thumbnail-row"></div>
+        </div>
+
+        <div class="modal-copy">
+          <span class="eyebrow">Listing detail</span>
+          <h3 id="modal-title">Listing</h3>
+          <div class="modal-meta">
+            <span id="modal-location">Location</span>
+            <span id="modal-price">$0 / night</span>
+          </div>
+          <p id="modal-description">Description</p>
+
+          <div class="detail-stack">
+            <div>
+              <span class="detail-label">Owner ID</span>
+              <strong id="modal-owner">0</strong>
+            </div>
+            <div>
+              <span class="detail-label">Created</span>
+              <strong id="modal-created">-</strong>
+            </div>
+            <div>
+              <span class="detail-label">Updated</span>
+              <strong id="modal-updated">-</strong>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="modal-edit-btn" type="button" class="btn-primary">Edit this listing</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./utils.js"></script>
+  <script src="./app.js"></script>
+  <script src="./auth.js"></script>
+</body>
+</html>
